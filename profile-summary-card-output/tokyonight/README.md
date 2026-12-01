@@ -52,13 +52,3 @@
 ```
 
     
-
----
-
-![](./4-productive-time.svg)
-
-```
-![](https://raw.githubusercontent.com/Ismael-Sallami/Ismael-Sallami/main/profile-summary-card-output/tokyonight/4-productive-time.svg)
-```
-
-    
