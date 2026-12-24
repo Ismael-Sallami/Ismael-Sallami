@@ -39,7 +39,9 @@ The title is your move: `play A40 C30 G30` puts 40 in A, 30 in C and 30 in G. Yo
 **Best players**
 
 <!-- ranking -->
-Nobody has played this week yet. First place is free.
+| | Player | Portfolio | Score |
+|--:|:--|:--|--:|
+| 1 | [Ismael-Sallami](https://github.com/Ismael-Sallami) | `D20 E35 F25 G10 H10` | 98.4% |
 <!-- /ranking -->
 
 </td></tr></table>

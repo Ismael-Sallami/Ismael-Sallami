@@ -1,5 +1,15 @@
 {
  "seed": 202652,
- "plays": [],
+ "plays": [
+  {
+   "mix": "D20 E35 F25 G10 H10",
+   "at": [
+    0.1264298381552239,
+    -0.09321547656674611
+   ],
+   "player": "Ismael-Sallami",
+   "score": 98.4
+  }
+ ],
  "champions": []
 }
