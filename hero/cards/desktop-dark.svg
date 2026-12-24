@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" role="img" aria-label="agent-desktop-linux-cursor. Lend your PC, keep your mouse. A private desktop for AI agents. Python">
+<style>
+text{font-family:ui-sans-serif,-apple-system,"Segoe UI",Ubuntu,Helvetica,Arial,sans-serif;fill:#f0ede6}
+.t{font:600 24px ui-serif,Georgia,"Times New Roman",serif}.s{font-size:15px;fill:#9aa4b0}
+.r{font-size:15px;font-weight:600;fill:#f0526d}.m{font:18px ui-monospace,Menlo,Consolas,monospace;fill:#9aa4b0}.o{font-size:18px}
+@keyframes e{0%,100%{transform:translate(70px,40px)}30%{transform:translate(160px,84px)}60%{transform:translate(110px,58px)}}@keyframes f{0%,100%{transform:translate(390px,92px)}25%{transform:translate(300px,44px)}50%{transform:translate(402px,50px)}75%{transform:translate(310px,90px)}}.e{animation:e 10s ease-in-out infinite}.f{animation:f 10s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="1" y="1" width="478" height="228" rx="14" fill="#151b23" stroke="#39424e" stroke-width="1.5"/>
+<g transform="translate(0 6)"><rect x="30" y="12" width="200" height="112" rx="9" fill="none" stroke="#39424e" stroke-width="2.5"/><path d="M30 34H230" stroke="#39424e" stroke-width="2"/><text class="s" x="130" y="29" text-anchor="middle">you</text><rect x="250" y="12" width="200" height="112" rx="9" fill="none" stroke="#39424e" stroke-width="2.5"/><path d="M250 34H450" stroke="#39424e" stroke-width="2"/><text class="s" x="350" y="29" text-anchor="middle">the agent</text><path class="e" d="M0 0L0 25L7 19L12 30L17 28L12 17L21 17Z" fill="#f0ede6" style="transform:translate(110px,58px)"/><path class="f" d="M0 0L0 25L7 19L12 30L17 28L12 17L21 17Z" fill="#f0526d" style="transform:translate(310px,70px)"/></g>
+<text class="t" x="30" y="168">Lend your PC, keep your mouse</text>
+<text class="r" x="30" y="190">agent-desktop-linux-cursor</text>
+<text class="s" x="30" y="211">A private desktop for AI agents. Python</text>
+</svg>

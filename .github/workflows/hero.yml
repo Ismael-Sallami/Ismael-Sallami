@@ -2,7 +2,7 @@ name: Weekly run
 
 on:
   schedule:
-    # Mondays at 05:00 UTC, one hour after the daily cards
+    # Mondays at 05:00 UTC: new market, new ranking
     - cron: "0 5 * * 1"
   workflow_dispatch:
 
@@ -19,7 +19,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add hero/dark.svg hero/light.svg
+          git add README.md hero/dark.svg hero/light.svg hero/plays.json
           git diff --cached --quiet || git commit -m "Run the header for this week"
           git pull --rebase
           git push

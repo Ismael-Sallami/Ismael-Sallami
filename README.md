@@ -5,25 +5,68 @@
 
 I'm in the final year of a double degree in **Computer Science** and **Business Administration** at the University of Granada, Spain. One half taught me to make things fast. The other half keeps asking what they cost.
 
-The chart above is a real run of NSGA-II, a genetic algorithm, looking for the best return at every level of risk in a made-up market. It is [a couple of hundred lines of plain Python](./hero/hero.py), and every Monday it gets a new market to solve.
-
 **[Portfolio](https://ismael-sallami.github.io)** · **[LinkedIn](https://www.linkedin.com/in/ismael-sallami-moreno-2257072b9)** · **[Email](mailto:ismengineer23@gmail.com)** · **[Notes for my classmates](https://elblogdeismael.github.io)** (in Spanish)
+
+## Can you beat the chart?
+
+The chart up there is a real run of NSGA-II, the kind of genetic algorithm I use in my thesis. Each red dot is a way to split your money between eight companies that don't exist, and the dots spent 90 generations looking for the best return at every level of risk.
+
+Your turn. Split your money, and your dot goes on the chart with your name on it.
+
+### [Play: open an issue with your portfolio](https://github.com/Ismael-Sallami/Ismael-Sallami/issues/new?title=play%20A40%20C30%20G30&body=Edit%20the%20title%2C%20then%20press%20Create.%20Each%20letter%20is%20a%20company%20and%20the%20number%20is%20how%20much%20goes%20there.)
+
+The title is your move: `play A40 C30 G30` puts 40 in A, 30 in C and 30 in G. You score by return per unit of risk, and 100% is the best the algorithm found. It can be beaten.
+
+<table><tr><td valign="top">
+
+**This week's market**
+
+<!-- market -->
+| | Company | Return | Risk |
+|:--|:--|--:|--:|
+| **A** | Alhambra Tiles | 0.3% | 5.3% |
+| **B** | Broadband Goats | 2.8% | 9.4% |
+| **C** | Churros Overnight | 1.8% | 12.1% |
+| **D** | Darro Submarines | 5.7% | 17.1% |
+| **E** | Elvira Umbrellas | 9.1% | 17.9% |
+| **F** | Flamenco Cloud | 11.7% | 23.7% |
+| **G** | Granada Fruit | 11.2% | 27.4% |
+| **H** | Haunted Hostels | 9.6% | 29.3% |
+<!-- /market -->
+
+</td><td valign="top">
+
+**Best players**
+
+<!-- ranking -->
+Nobody has played this week yet. First place is free.
+<!-- /ranking -->
+
+</td></tr></table>
+
+<details>
+<summary>A hint, and the rules</summary>
+<br>
+
+Companies that don't move together cancel out part of each other's risk, so the best single company is not the best answer. The market changes every Monday and the ranking starts again. A script reads your title, answers in the issue and closes it: [this one](./hero/hero.py), about 300 lines of plain Python. No real money, companies or advice involved.
+
+</details>
 
 ## Right now
 
 - **Thesis, Computer Science.** Tuning vLLM with multi-objective evolutionary search, so a language model spends less energy per token without making people wait. Measured on an NVIDIA B200.
 - **Open source.** Still sending patches to [Mifos Gazelle](https://github.com/openMF/mifos-gazelle) after Google Summer of Code, and starting with GPU cost metrics in [OpenCost](https://github.com/opencost/opencost).
 
-## Things I built, and what each one had to balance
+## Things I built
 
-| Project | Pulling one way | Pulling the other | Where it landed |
-|:--|:--|:--|:--|
-| **[metaheuristics](https://github.com/Ismael-Sallami/metaheuristics)**<br><sub>C++</sub> | A better solution | A fixed budget of evaluations | 15 algorithms written from scratch. In the last practice, about 17,000 runs, and a hybrid that cut the error by 7 to 8 orders of magnitude on the F1 function |
-| **[personal-finance-manager](https://github.com/Ismael-Sallami/personal-finance-manager)**<br><sub>Python · FastAPI · Postgres</sub> | Knowing where the money goes | Giving your bank data to someone else | A self-hosted app with a Telegram bot and read-only bank sync. I use it for my own accounts |
-| **[parchis-ai](https://github.com/Ismael-Sallami/parchis-ai)**<br><sub>C++</sub> | Seeing further ahead | Time to move | Alpha-beta to depth 8, with quiescence search so it doesn't stop looking mid-capture |
-| **[agent-desktop-linux-cursor](https://github.com/Ismael-Sallami/agent-desktop-linux-cursor)**<br><sub>Python · X11</sub> | An AI agent that can use real apps | Keeping your own mouse | The agent gets a private desktop with its own cursor, and you keep working on yours |
-| **[md2html](https://github.com/Ismael-Sallami/md2html)**<br><sub>JavaScript · Python</sub> | Quizzes that mark themselves | No server, no account | Markdown in, one HTML file out, and it runs offline |
-| **[algorithms-and-patterns](https://github.com/Ismael-Sallami/algorithms-and-patterns)**<br><sub>C++</sub> | Remembering everything | Finding it again | Almost 200 implementations sorted by pattern, compiled and run on every push |
+Every one of them started as two things I wanted at the same time.
+
+<a href="https://github.com/Ismael-Sallami/metaheuristics"><picture><source media="(prefers-color-scheme: dark)" srcset="./hero/cards/metaheuristics-dark.svg"><img src="./hero/cards/metaheuristics-light.svg" width="415" alt="metaheuristics. Better answer, same budget. 15 algorithms from scratch, 17,000 runs. C++."></picture></a>
+<a href="https://github.com/Ismael-Sallami/personal-finance-manager"><picture><source media="(prefers-color-scheme: dark)" srcset="./hero/cards/finance-dark.svg"><img src="./hero/cards/finance-light.svg" width="415" alt="personal-finance-manager. Know your money, keep your data. Self-hosted, with a Telegram bot. Python."></picture></a>
+<a href="https://github.com/Ismael-Sallami/parchis-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="./hero/cards/parchis-dark.svg"><img src="./hero/cards/parchis-light.svg" width="415" alt="parchis-ai. Look further, answer in time. Alpha-beta to depth 8, with pruning. C++."></picture></a>
+<a href="https://github.com/Ismael-Sallami/agent-desktop-linux-cursor"><picture><source media="(prefers-color-scheme: dark)" srcset="./hero/cards/desktop-dark.svg"><img src="./hero/cards/desktop-light.svg" width="415" alt="agent-desktop-linux-cursor. Lend your PC, keep your mouse. A private desktop for AI agents. Python."></picture></a>
+<a href="https://github.com/Ismael-Sallami/md2html"><picture><source media="(prefers-color-scheme: dark)" srcset="./hero/cards/quiz-dark.svg"><img src="./hero/cards/quiz-light.svg" width="415" alt="md2html. Quizzes that mark themselves. One HTML file, no server. JavaScript."></picture></a>
+<a href="https://github.com/Ismael-Sallami/algorithms-and-patterns"><picture><source media="(prefers-color-scheme: dark)" srcset="./hero/cards/sorting-dark.svg"><img src="./hero/cards/sorting-light.svg" width="415" alt="algorithms-and-patterns. Learn it once, find it again. Almost 200 implementations. C++."></picture></a>
 
 Some problems don't let you negotiate. For those, there is [a formal proof that 3-Partition is strongly NP-complete](https://github.com/Ismael-Sallami/3-Partition-NP-Completeness).
 

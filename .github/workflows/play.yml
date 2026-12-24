@@ -1,0 +1,46 @@
+name: Play
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  play:
+    if: startsWith(github.event.issue.title, 'play')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      # The title comes from anyone, so it only travels as an environment variable
+      PLAY: ${{ github.event.issue.title }}
+      PLAYER: ${{ github.event.issue.user.login }}
+      REPLY: /tmp/reply.md
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Score the play and publish it
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Two people can play at once: start again from the latest version if the push loses
+          for attempt in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 hero/hero.py
+            git add README.md hero/dark.svg hero/light.svg hero/plays.json
+            git diff --cached --quiet && exit 0
+            git commit -qm "Add a play by $PLAYER"
+            git push -q origin HEAD:main && exit 0
+            sleep $((attempt * 2))
+          done
+          exit 1
+      - name: Answer and close
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$REPLY"
+          gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY"

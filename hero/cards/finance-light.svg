@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" role="img" aria-label="personal-finance-manager. Know your money, keep your data. Self-hosted, with a Telegram bot. Python">
+<style>
+text{font-family:ui-sans-serif,-apple-system,"Segoe UI",Ubuntu,Helvetica,Arial,sans-serif;fill:#1c2128}
+.t{font:600 24px ui-serif,Georgia,"Times New Roman",serif}.s{font-size:15px;fill:#59636e}
+.r{font-size:15px;font-weight:600;fill:#c02643}.m{font:18px ui-monospace,Menlo,Consolas,monospace;fill:#59636e}.o{font-size:18px}
+@keyframes b{0%{transform:scaleY(.08)}30%,85%{transform:scaleY(1)}100%{transform:scaleY(.08)}}.b{transform-box:fill-box;transform-origin:bottom;animation:b 9s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="1" y="1" width="478" height="228" rx="14" fill="#fbfaf7" stroke="#d0d5db" stroke-width="1.5"/>
+<g transform="translate(0 6)"><path d="M112 124V54L240 10L368 54V124Z" fill="none" stroke="#1c2128" stroke-width="3" stroke-linejoin="round"/><rect class="b" x="152" y="84" width="15" height="34" rx="3" fill="#b86e00" style="animation-delay:0.00s"/><rect class="b" x="175" y="66" width="15" height="52" rx="3" fill="#b86e00" style="animation-delay:0.15s"/><rect class="b" x="198" y="74" width="15" height="44" rx="3" fill="#b86e00" style="animation-delay:0.30s"/><rect class="b" x="221" y="48" width="15" height="70" rx="3" fill="#c02643" style="animation-delay:0.45s"/><rect class="b" x="244" y="80" width="15" height="38" rx="3" fill="#b86e00" style="animation-delay:0.60s"/><rect class="b" x="267" y="58" width="15" height="60" rx="3" fill="#b86e00" style="animation-delay:0.75s"/><rect class="b" x="290" y="92" width="15" height="26" rx="3" fill="#b86e00" style="animation-delay:0.90s"/><rect class="b" x="313" y="70" width="15" height="48" rx="3" fill="#b86e00" style="animation-delay:1.05s"/></g>
+<text class="t" x="30" y="168">Know your money, keep your data</text>
+<text class="r" x="30" y="190">personal-finance-manager</text>
+<text class="s" x="30" y="211">Self-hosted, with a Telegram bot. Python</text>
+</svg>

@@ -5,23 +5,32 @@ Every point is a portfolio of eight made-up assets. The run minimises risk and
 maximises return, and the SVG replays a few of its generations. The seed is the
 ISO week, so the market and the run change every Monday. Standard library only.
 
-    python3 hero/hero.py            this week's run
-    python3 hero/hero.py 202652     any other seed
+Visitors can play against it: an issue titled "play A40 C60" is a portfolio, and
+it is scored by its return per unit of risk against the best one the run found.
+
+    python3 hero/hero.py                          redraw this week
+    PLAYER=ada PLAY="play A40 C60" python3 hero/hero.py    add a play first
 """
 import datetime
+import json
 import math
+import os
 import random
-import sys
+import re
 from pathlib import Path
 
-ASSETS, POPULATION = 8, 64
+HERE = Path(__file__).parent
+NAMES = ["Alhambra Tiles", "Broadband Goats", "Churros Overnight", "Darro Submarines",
+         "Elvira Umbrellas", "Flamenco Cloud", "Granada Fruit", "Haunted Hostels"]
+LETTERS = "ABCDEFGH"
+ASSETS, POPULATION = len(NAMES), 64
 SNAPSHOTS = [0, 2, 5, 10, 18, 30, 50, 90]
 SECONDS = 9
 W, H = 1000, 400
 PLOT = (560, 48, 964, 330)  # left, top, right, bottom
 THEMES = {
-    "dark": dict(ink="#f0ede6", soft="#9aa4b0", line="#39424e", seed="#f0526d", front="#f3b562"),
-    "light": dict(ink="#1c2128", soft="#59636e", line="#d0d5db", seed="#c02643", front="#b86e00"),
+    "dark": dict(ink="#f0ede6", soft="#9aa4b0", line="#39424e", seed="#f0526d", front="#f3b562", you="#6cb6ff"),
+    "light": dict(ink="#1c2128", soft="#59636e", line="#d0d5db", seed="#c02643", front="#b86e00", you="#0969da"),
 }
 
 
@@ -113,8 +122,8 @@ def nsga2(rng, mu, cov):
     return history
 
 
-def draw(history, seed, c):
-    points = [p for snap in history for p in snap]
+def draw(history, seed, c, plays):
+    points = [p for snap in history for p in snap] + [p["at"] for p in plays]
     x0, x1 = min(p[0] for p in points), max(p[0] for p in points)
     y0, y1 = min(-p[1] for p in points), max(-p[1] for p in points)
     left, top, right, bottom = PLOT
@@ -149,6 +158,18 @@ def draw(history, seed, c):
                        f"{end}%,100%{{opacity:0}}}}")
         counter.append(f'<text class="s g" x="{right}" y="{top - 14}" text-anchor="end" '
                        f'style="opacity:{int(last)};animation-name:g{i}">generation {generation}</text>')
+    players, labels = [], []
+    for i, play in enumerate(plays[:12]):
+        x, y = place(play["at"])
+        players.append(f'<circle class="u" cx="{x}" cy="{y}" r="6"/>')
+        if i < 3:
+            end = x > right - 130
+            line = y + 16
+            while any(abs(line - other) < 17 for other in labels):
+                line += 4
+            labels.append(line)
+            players.append(f'<text class="h" x="{x + (-11 if end else 11)}" y="{line}" '
+                           f'text-anchor="{"end" if end else "start"}">{play["player"][:16]}</text>')
     frontier = " ".join(f"{x},{y}" for x, y in paths[-1])
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t d">
 <title id="t">Ismael Sallami Moreno. Two degrees, one habit: finding the best trade-off.</title>
@@ -157,6 +178,7 @@ def draw(history, seed, c):
 text{{font-family:ui-sans-serif,-apple-system,"Segoe UI",Ubuntu,Helvetica,Arial,sans-serif;fill:{c["ink"]}}}
 .n{{font:600 54px/1 ui-serif,Georgia,"Times New Roman",serif;letter-spacing:-1px}}
 .b{{font-size:25px}}.s{{font-size:15px;fill:{c["soft"]}}}
+.u{{fill:none;stroke:{c["you"]};stroke-width:3}}.h{{font-size:15px;font-weight:600;fill:{c["you"]}}}
 .a{{stroke:{c["line"]};stroke-width:1.5;fill:none}}
 .p{{fill:{c["seed"]};fill-opacity:.85;animation:{SECONDS}s ease-in-out both}}
 .g{{animation:{SECONDS}s linear both}}
@@ -176,18 +198,95 @@ text{{font-family:ui-sans-serif,-apple-system,"Segoe UI",Ubuntu,Helvetica,Arial,
 {"".join(counter)}
 <polyline class="f" points="{frontier}"/>
 {"".join(dots)}
+{"".join(players)}
 </svg>
 '''
 
 
+def ratio(point):
+    """Return per unit of risk."""
+    return -point[1] / point[0]
+
+
+def read_play(text, mu, cov):
+    """Turn "play A40 C60" into a scored portfolio, or None if there is nothing to read."""
+    weights = [0.0] * ASSETS
+    for letter, amount in re.findall(r"\b([A-Ha-h])\s*[:=]?\s*(\d{1,3})\b", text[:200]):
+        weights[LETTERS.index(letter.upper())] += int(amount)
+    if not sum(weights):
+        return None
+    weights = normalise(weights)
+    mix = " ".join(f"{a}{w * 100:.0f}" for a, w in zip(LETTERS, weights) if w)
+    return {"mix": mix, "at": evaluate(weights, mu, cov)}
+
+
+def replace_block(text, name, block):
+    start, end = f"<!-- {name} -->", f"<!-- /{name} -->"
+    head, rest = text.split(start, 1)
+    return f"{head}{start}\n{block}\n{end}{rest.split(end, 1)[1]}"
+
+
 def main():
     year, week, _ = datetime.date.today().isocalendar()
-    seed = int(sys.argv[1]) if len(sys.argv) > 1 else year * 100 + week
+    seed = year * 100 + week
     rng = random.Random(seed)
-    history = nsga2(rng, *market(rng))
+    mu, cov = market(rng)
+    history = nsga2(rng, mu, cov)
+    target = max(ratio(p) for p in history[-1])
+
+    board = HERE / "plays.json"
+    state = json.loads(board.read_text()) if board.exists() else {}
+    if state.get("seed") != seed:
+        champions = state.get("champions", [])
+        if state.get("plays"):
+            top = state["plays"][0]
+            champions.append({"seed": state["seed"], "player": top["player"], "score": top["score"]})
+        state = {"seed": seed, "plays": [], "champions": champions}
+
+    player, text = os.environ.get("PLAYER", ""), os.environ.get("PLAY", "")
+    if re.fullmatch(r"[A-Za-z0-9-]{1,39}", player):
+        play = read_play(text, mu, cov)
+        if play is None:
+            reply = ("I could not read a portfolio in that title. Try something like "
+                     "`play A40 C60`: a letter from A to H and how much goes there.")
+        else:
+            play |= {"player": player, "score": round(100 * ratio(play["at"]) / target, 1)}
+            old = next((p for p in state["plays"] if p["player"] == player), None)
+            if old is None or play["score"] > old["score"]:
+                state["plays"] = [p for p in state["plays"] if p is not old] + [play]
+            state["plays"].sort(key=lambda p: -p["score"])
+            place = [p["player"] for p in state["plays"]].index(player) + 1
+            verdict = ("You beat the algorithm." if play["score"] > 100 else
+                       "You matched the algorithm." if play["score"] == 100 else
+                       "The algorithm is still ahead.")
+            reply = (f"**{play['score']}%** with `{play['mix']}`. {verdict}\n\n"
+                     f"Expected return {-play['at'][1]:.1%}, risk {play['at'][0]:.1%}. "
+                     f"Your best play is number {place} this week, and it will show up on "
+                     f"[the chart](https://github.com/Ismael-Sallami) in a few minutes. "
+                     f"Play as often as you like, only your best one counts.")
+        if os.environ.get("REPLY"):
+            Path(os.environ["REPLY"]).write_text(reply)
+    board.write_text(json.dumps(state, indent=1) + "\n")
+
     for name, colours in THEMES.items():
-        Path(__file__).with_name(f"{name}.svg").write_text(draw(history, seed, colours))
-    print(f"seed {seed}: {len(history)} snapshots")
+        (HERE / f"{name}.svg").write_text(draw(history, seed, colours, state["plays"]))
+    rows = [f"| **{a}** | {n} | {m:.1%} | {math.sqrt(cov[i][i]):.1%} |"
+            for i, (a, n, m) in enumerate(zip(LETTERS, NAMES, mu))]
+    table = "\n".join(["| | Company | Return | Risk |", "|:--|:--|--:|--:|", *rows])
+    if state["plays"]:
+        ranking = "\n".join(["| | Player | Portfolio | Score |", "|--:|:--|:--|--:|"] + [
+            f"| {i} | [{p['player']}](https://github.com/{p['player']}) | `{p['mix']}` | {p['score']}% |"
+            for i, p in enumerate(state["plays"][:5], 1)])
+    else:
+        ranking = "Nobody has played this week yet. First place is free."
+    if state["champions"]:
+        last = state["champions"][-1]
+        ranking += f"\n\nLast champion: [{last['player']}](https://github.com/{last['player']}), {last['score']}%."
+    readme = HERE.parent / "README.md"
+    page = readme.read_text()
+    page = replace_block(page, "market", table)
+    readme.write_text(replace_block(page, "ranking", ranking))
+    print(f"seed {seed}: {len(state['plays'])} plays")
 
 
 if __name__ == "__main__":

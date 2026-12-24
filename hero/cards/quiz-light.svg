@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" role="img" aria-label="md2html. Quizzes that mark themselves. One HTML file, no server. JavaScript">
+<style>
+text{font-family:ui-sans-serif,-apple-system,"Segoe UI",Ubuntu,Helvetica,Arial,sans-serif;fill:#1c2128}
+.t{font:600 24px ui-serif,Georgia,"Times New Roman",serif}.s{font-size:15px;fill:#59636e}
+.r{font-size:15px;font-weight:600;fill:#c02643}.m{font:18px ui-monospace,Menlo,Consolas,monospace;fill:#59636e}.o{font-size:18px}
+@keyframes q{0%,20%{stroke-dashoffset:1}35%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}.q{stroke-dasharray:1;animation:q 8s ease-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="1" y="1" width="478" height="228" rx="14" fill="#fbfaf7" stroke="#d0d5db" stroke-width="1.5"/>
+<g transform="translate(0 6)"><text class="m" x="36" y="36">- [ ] Paris</text><text class="m" x="36" y="72">- [x] Granada</text><text class="m" x="36" y="108">- [ ] Rome</text><path d="M208 68H262M250 56L262 68L250 80" fill="none" stroke="#59636e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="300" y="14" width="26" height="26" rx="6" fill="none" stroke="#d0d5db" stroke-width="2.5"/><text class="o" x="340" y="34">Paris</text><rect x="300" y="50" width="26" height="26" rx="6" fill="none" stroke="#b86e00" stroke-width="2.5"/><text class="o" x="340" y="70">Granada</text><rect x="300" y="86" width="26" height="26" rx="6" fill="none" stroke="#d0d5db" stroke-width="2.5"/><text class="o" x="340" y="106">Rome</text><path class="q" pathLength="1" d="M306 63L312 70L322 55" fill="none" stroke="#c02643" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text class="t" x="30" y="168">Quizzes that mark themselves</text>
+<text class="r" x="30" y="190">md2html</text>
+<text class="s" x="30" y="211">One HTML file, no server. JavaScript</text>
+</svg>

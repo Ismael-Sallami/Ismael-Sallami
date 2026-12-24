@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" role="img" aria-label="parchis-ai. Look further, answer in time. Alpha-beta to depth 8, with pruning. C++">
+<style>
+text{font-family:ui-sans-serif,-apple-system,"Segoe UI",Ubuntu,Helvetica,Arial,sans-serif;fill:#f0ede6}
+.t{font:600 24px ui-serif,Georgia,"Times New Roman",serif}.s{font-size:15px;fill:#9aa4b0}
+.r{font-size:15px;font-weight:600;fill:#f0526d}.m{font:18px ui-monospace,Menlo,Consolas,monospace;fill:#9aa4b0}.o{font-size:18px}
+@keyframes c{0%,25%{opacity:1}45%,90%{opacity:.13}100%{opacity:1}}.c{animation:c 8s ease-in-out infinite}@keyframes d{0%,45%{stroke-dashoffset:1}75%,100%{stroke-dashoffset:0}}.d{stroke-dasharray:1;animation:d 8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="1" y="1" width="478" height="228" rx="14" fill="#151b23" stroke="#39424e" stroke-width="1.5"/>
+<g transform="translate(0 6)"><g><path d="M240 18L100 66" stroke="#9aa4b0" stroke-width="2"/><path d="M100 66L54 116" stroke="#9aa4b0" stroke-width="2"/><circle cx="54" cy="116" r="7" fill="#f3b562"/><path d="M100 66L100 116" stroke="#9aa4b0" stroke-width="2"/><circle cx="100" cy="116" r="7" fill="#f3b562"/><path d="M100 66L146 116" stroke="#9aa4b0" stroke-width="2"/><circle cx="146" cy="116" r="7" fill="#f3b562"/><circle cx="100" cy="66" r="9" fill="#f3b562"/></g><g><path d="M240 18L240 66" stroke="#9aa4b0" stroke-width="2"/><path d="M240 66L194 116" stroke="#9aa4b0" stroke-width="2"/><circle cx="194" cy="116" r="7" fill="#f3b562"/><path d="M240 66L240 116" stroke="#9aa4b0" stroke-width="2"/><circle cx="240" cy="116" r="7" fill="#f3b562"/><path d="M240 66L286 116" stroke="#9aa4b0" stroke-width="2"/><circle cx="286" cy="116" r="7" fill="#f3b562"/><circle cx="240" cy="66" r="9" fill="#f3b562"/></g><g class="c"><path d="M240 18L380 66" stroke="#9aa4b0" stroke-width="2"/><path d="M380 66L334 116" stroke="#9aa4b0" stroke-width="2"/><circle cx="334" cy="116" r="7" fill="#f3b562"/><path d="M380 66L380 116" stroke="#9aa4b0" stroke-width="2"/><circle cx="380" cy="116" r="7" fill="#f3b562"/><path d="M380 66L426 116" stroke="#9aa4b0" stroke-width="2"/><circle cx="426" cy="116" r="7" fill="#f3b562"/><circle cx="380" cy="66" r="9" fill="#f3b562"/></g><path class="d" pathLength="1" d="M240 18L240 66L286 116" fill="none" stroke="#f0526d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="240" cy="18" r="10" fill="#f0526d"/></g>
+<text class="t" x="30" y="168">Look further, answer in time</text>
+<text class="r" x="30" y="190">parchis-ai</text>
+<text class="s" x="30" y="211">Alpha-beta to depth 8, with pruning. C++</text>
+</svg>
