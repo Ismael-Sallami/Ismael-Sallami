@@ -1,7 +1,4 @@
-<a href="https://ismael-sallami.github.io/Ismael-Sallami/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./hero/dark.svg">
-  <img src="./hero/light.svg" width="100%" alt="Ismael Sallami Moreno. Two degrees, one habit: finding the best trade-off. On the right, a cloud of portfolios evolves until it settles on the efficient frontier between risk and return.">
-</picture></a>
+<a href="https://ismael-sallami.github.io/Ismael-Sallami/"><picture><source media="(prefers-color-scheme: dark)" srcset="./hero/dark.svg"><img src="./hero/light.svg" width="100%" alt="Ismael Sallami Moreno. Two degrees, one habit: finding the best trade-off. On the right, a cloud of portfolios evolves until it settles on the efficient frontier between risk and return."></picture></a>
 
 I'm in the final year of a double degree in **Computer Science** and **Business Administration** at the University of Granada, Spain. One half taught me to make things fast. The other half keeps asking what they cost.
 
