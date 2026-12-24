@@ -5,7 +5,8 @@ Every point is a portfolio of eight made-up assets. The run minimises risk and
 maximises return, and the SVG replays a few of its generations. The seed is the
 ISO week, so the market and the run change every Monday. Standard library only.
 
-Visitors can play against it: an issue titled "play A40 C60" is a portfolio, and
+Visitors can play against it on the page in docs/, which reads docs/market.json. To
+get on the ranking they open an issue: one titled "play A40 C60" is a portfolio, and
 it is scored by its return per unit of risk against the best one the run found.
 
     python3 hero/hero.py                          redraw this week
@@ -90,7 +91,7 @@ def crowding(front, objs):
 
 
 def nsga2(rng, mu, cov):
-    """Return the objectives of the population at each snapshot."""
+    """Return the objectives at each snapshot, and the last population."""
     pop = [normalise([rng.expovariate(1) ** 2 for _ in range(ASSETS)]) for _ in range(POPULATION)]
     objs = [evaluate(w, mu, cov) for w in pop]
     rank = {i: (r, 0) for r, front in enumerate(fronts(objs)) for i in front}
@@ -119,7 +120,7 @@ def nsga2(rng, mu, cov):
         pop, objs = [everyone[i] for i in chosen], [scores[i] for i in chosen]
         if generation in SNAPSHOTS:
             history.append(objs)
-    return history
+    return history, pop
 
 
 def draw(history, seed, c, plays):
@@ -209,6 +210,37 @@ def ratio(point):
     return -point[1] / point[0]
 
 
+def ten_coins(w):
+    """Round a portfolio to ten coins, giving the spare ones to the largest remainders."""
+    exact = [10 * x for x in normalise(w)]
+    coins = [int(x + 1e-9) for x in exact]
+    for i in sorted(range(ASSETS), key=lambda i: coins[i] - exact[i])[:10 - sum(coins)]:
+        coins[i] += 1
+    return [c / 10 for c in coins]
+
+
+def fair(best, mu, cov):
+    """A good market: mixing is worth it, and moving one coin can beat the run."""
+    target = ratio(evaluate(best, mu, cov))
+    alone = [ratio(evaluate([float(i == j) for j in range(ASSETS)], mu, cov)) for i in range(ASSETS)]
+    moved = [[w + (j == b) / 10 - (j == a) / 10 for j, w in enumerate(best)]
+             for a in range(ASSETS) if best[a] for b in range(ASSETS) if a != b]
+    return max(alone) < 0.9 * target and max(ratio(evaluate(w, mu, cov)) for w in moved) > 1.001 * target
+
+
+def this_week(seed):
+    """Draw markets until one is fair, and run NSGA-II on it."""
+    for attempt in range(500):
+        rng = random.Random(f"{seed}.{attempt}")
+        mu, cov = market(rng)
+        history, population = nsga2(rng, mu, cov)
+        # Visitors play with ten coins, so the best portfolio of the run does too.
+        best = ten_coins(population[max(range(POPULATION), key=lambda i: ratio(history[-1][i]))])
+        if fair(best, mu, cov):
+            break
+    return mu, cov, history, best
+
+
 def read_play(text, mu, cov):
     """Turn "play A40 C60" into a scored portfolio, or None if there is nothing to read."""
     weights = [0.0] * ASSETS
@@ -216,7 +248,7 @@ def read_play(text, mu, cov):
         weights[LETTERS.index(letter.upper())] += int(amount)
     if not sum(weights):
         return None
-    weights = normalise(weights)
+    weights = ten_coins(weights)
     mix = " ".join(f"{a}{w * 100:.0f}" for a, w in zip(LETTERS, weights) if w)
     return {"mix": mix, "at": evaluate(weights, mu, cov)}
 
@@ -230,10 +262,8 @@ def replace_block(text, name, block):
 def main():
     year, week, _ = datetime.date.today().isocalendar()
     seed = year * 100 + week
-    rng = random.Random(seed)
-    mu, cov = market(rng)
-    history = nsga2(rng, mu, cov)
-    target = max(ratio(p) for p in history[-1])
+    mu, cov, history, best = this_week(seed)
+    target = ratio(evaluate(best, mu, cov))
 
     board = HERE / "plays.json"
     state = json.loads(board.read_text()) if board.exists() else {}
@@ -257,8 +287,8 @@ def main():
                 state["plays"] = [p for p in state["plays"] if p is not old] + [play]
             state["plays"].sort(key=lambda p: -p["score"])
             place = [p["player"] for p in state["plays"]].index(player) + 1
-            verdict = ("You beat the algorithm." if play["score"] > 100 else
-                       "You matched the algorithm." if play["score"] == 100 else
+            verdict = ("You beat the algorithm." if ratio(play["at"]) > target * 1.000001 else
+                       "You tied with the algorithm." if ratio(play["at"]) > target * 0.999999 else
                        "The algorithm is still ahead.")
             reply = (f"**{play['score']}%** with `{play['mix']}`. {verdict}\n\n"
                      f"Expected return {-play['at'][1]:.1%}, risk {play['at'][0]:.1%}. "
@@ -271,9 +301,9 @@ def main():
 
     for name, colours in THEMES.items():
         (HERE / f"{name}.svg").write_text(draw(history, seed, colours, state["plays"]))
-    rows = [f"| **{a}** | {n} | {m:.1%} | {math.sqrt(cov[i][i]):.1%} |"
-            for i, (a, n, m) in enumerate(zip(LETTERS, NAMES, mu))]
-    table = "\n".join(["| | Company | Return | Risk |", "|:--|:--|--:|--:|", *rows])
+    (HERE.parent / "docs" / "market.json").write_text(json.dumps({
+        "seed": seed, "names": NAMES, "mu": mu, "cov": cov, "front": sorted(history[-1]),
+        "best": best, "plays": state["plays"][:5]}) + "\n")
     if state["plays"]:
         ranking = "\n".join(["| | Player | Portfolio | Score |", "|--:|:--|:--|--:|"] + [
             f"| {i} | [{p['player']}](https://github.com/{p['player']}) | `{p['mix']}` | {p['score']}% |"
@@ -285,7 +315,6 @@ def main():
         ranking += f"\n\nLast champion: [{last['player']}](https://github.com/{last['player']}), {last['score']}%."
     readme = HERE.parent / "README.md"
     page = readme.read_text()
-    page = replace_block(page, "market", table)
     readme.write_text(replace_block(page, "ranking", ranking))
     print(f"seed {seed}: {len(state['plays'])} plays")
 

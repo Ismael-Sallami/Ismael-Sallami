@@ -108,6 +108,34 @@ CARDS = {
 }
 
 
+def banner(c):
+    """The wide card that opens the game: ten coins landing on eight companies."""
+    piles, coins, k = [0] * 8, [], 0
+    for column in (3, 4, 5, 4, 6, 3, 4, 5, 7, 4):
+        x, y = 494 + column * 44, 136 - piles[column] * 15
+        piles[column] += 1
+        coins.append(f'<ellipse class="k" cx="{x}" cy="{y}" rx="16" ry="7" fill="{c["gold"]}" '
+                     f'stroke="{c["bg"]}" stroke-width="2" style="animation-delay:{k * .3:.1f}s"/>')
+        k += 1
+    plates = "".join(f'<path d="M{476 + i * 44} 146h36" stroke="{c["soft"]}" stroke-width="3" stroke-linecap="round"/>'
+                     f'<text class="s" x="{494 + i * 44}" y="168" text-anchor="middle">{letter}</text>'
+                     for i, letter in enumerate("ABCDEFGH"))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 190" role="img" aria-label="Play: ten coins, eight companies">
+<style>
+text{{font-family:ui-sans-serif,-apple-system,"Segoe UI",Ubuntu,Helvetica,Arial,sans-serif;fill:{c["ink"]}}}
+.t{{font:600 31px ui-serif,Georgia,"Times New Roman",serif}}.s{{font-size:15px;fill:{c["soft"]}}}.o{{font-size:18px;font-weight:600;fill:{c["bg"]}}}
+.k{{animation:k 9s ease-in infinite both}}@keyframes k{{0%{{transform:translateY(-150px);opacity:0}}5%,88%{{transform:none;opacity:1}}94%,100%{{opacity:0}}}}
+@media (prefers-reduced-motion:reduce){{.k{{animation:none}}}}
+</style>
+<rect x="1" y="1" width="844" height="188" rx="14" fill="{c["bg"]}" stroke="{c["edge"]}" stroke-width="1.5"/>
+<text class="t" x="32" y="58">Ten coins, eight companies</text>
+<text class="s" x="32" y="86">Can you do better than a genetic algorithm?</text>
+<rect x="32" y="112" width="150" height="46" rx="10" fill="{c["red"]}"/><text class="o" x="107" y="141" text-anchor="middle">Play now</text>
+{plates}{"".join(coins)}
+</svg>
+'''
+
+
 def main():
     folder = Path(__file__).with_name("cards")
     folder.mkdir(exist_ok=True)
@@ -129,7 +157,9 @@ text{{font-family:ui-sans-serif,-apple-system,"Segoe UI",Ubuntu,Helvetica,Arial,
 <text class="s" x="30" y="211">{detail}</text>
 </svg>
 ''')
-    print(f"{len(CARDS)} cards")
+    for theme, c in THEMES.items():
+        (folder / f"play-{theme}.svg").write_text(banner(c))
+    print(f"{len(CARDS) + 1} cards")
 
 
 if __name__ == "__main__":

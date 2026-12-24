@@ -1,58 +1,21 @@
-<picture>
+<a href="https://ismael-sallami.github.io/Ismael-Sallami/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./hero/dark.svg">
   <img src="./hero/light.svg" width="100%" alt="Ismael Sallami Moreno. Two degrees, one habit: finding the best trade-off. On the right, a cloud of portfolios evolves until it settles on the efficient frontier between risk and return.">
-</picture>
+</picture></a>
 
 I'm in the final year of a double degree in **Computer Science** and **Business Administration** at the University of Granada, Spain. One half taught me to make things fast. The other half keeps asking what they cost.
 
 **[Portfolio](https://ismael-sallami.github.io)** · **[LinkedIn](https://www.linkedin.com/in/ismael-sallami-moreno-2257072b9)** · **[Email](mailto:ismengineer23@gmail.com)** · **[Notes for my classmates](https://elblogdeismael.github.io)** (in Spanish)
 
-## Can you beat the chart?
+## You have €100. Can you beat my algorithm?
 
-The chart up there is a real run of NSGA-II, the kind of genetic algorithm I use in my thesis. Each red dot is a way to split your money between eight companies that don't exist, and the dots spent 90 generations looking for the best return at every level of risk.
+<a href="https://ismael-sallami.github.io/Ismael-Sallami/"><picture><source media="(prefers-color-scheme: dark)" srcset="./hero/cards/play-dark.svg"><img src="./hero/cards/play-light.svg" width="100%" alt="Play: ten coins, eight made-up companies, one algorithm to beat."></picture></a>
 
-Your turn. Split your money, and your dot goes on the chart with your name on it.
-
-### [Play: open an issue with your portfolio](https://github.com/Ismael-Sallami/Ismael-Sallami/issues/new?title=play%20A40%20C30%20G30&body=Edit%20the%20title%2C%20then%20press%20Create.%20Each%20letter%20is%20a%20company%20and%20the%20number%20is%20how%20much%20goes%20there.)
-
-The title is your move: `play A40 C30 G30` puts 40 in A, 30 in C and 30 in G. You score by return per unit of risk, and 100% is the best the algorithm found. It can be beaten.
-
-<table><tr><td valign="top">
-
-**This week's market**
-
-<!-- market -->
-| | Company | Return | Risk |
-|:--|:--|--:|--:|
-| **A** | Alhambra Tiles | 0.3% | 5.3% |
-| **B** | Broadband Goats | 2.8% | 9.4% |
-| **C** | Churros Overnight | 1.8% | 12.1% |
-| **D** | Darro Submarines | 5.7% | 17.1% |
-| **E** | Elvira Umbrellas | 9.1% | 17.9% |
-| **F** | Flamenco Cloud | 11.7% | 23.7% |
-| **G** | Granada Fruit | 11.2% | 27.4% |
-| **H** | Haunted Hostels | 9.6% | 29.3% |
-<!-- /market -->
-
-</td><td valign="top">
-
-**Best players**
+Give ten coins to eight companies that don't exist and try to earn a lot without depending on luck. **[Play in your browser](https://ismael-sallami.github.io/Ismael-Sallami/)**, no account needed. The red dots in the header are a genetic algorithm solving the same puzzle, and the best players go up there with it. The market changes every Monday.
 
 <!-- ranking -->
-| | Player | Portfolio | Score |
-|--:|:--|:--|--:|
-| 1 | [Ismael-Sallami](https://github.com/Ismael-Sallami) | `D20 E35 F25 G10 H10` | 98.4% |
+Nobody has played this week yet. First place is free.
 <!-- /ranking -->
-
-</td></tr></table>
-
-<details>
-<summary>A hint, and the rules</summary>
-<br>
-
-Companies that don't move together cancel out part of each other's risk, so the best single company is not the best answer. The market changes every Monday and the ranking starts again. A script reads your title, answers in the issue and closes it: [this one](./hero/hero.py), about 300 lines of plain Python. No real money, companies or advice involved.
-
-</details>
 
 ## Right now
 

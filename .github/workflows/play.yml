@@ -30,7 +30,7 @@ jobs:
           for attempt in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --hard origin/main
             python3 hero/hero.py
-            git add README.md hero/dark.svg hero/light.svg hero/plays.json
+            git add README.md hero/dark.svg hero/light.svg hero/plays.json docs/market.json
             git diff --cached --quiet && exit 0
             git commit -qm "Add a play by $PLAYER"
             git push -q origin HEAD:main && exit 0

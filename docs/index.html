@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten coins, eight companies</title>
+<meta name="description" content="Split ten coins between eight made-up companies and try to beat a genetic algorithm.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23c02643'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:#fbfaf7;--ink:#1c2128;--soft:#59636e;--line:#d6d8d6;--red:#c02643;--gold:#b86e00;--coin:#e9a23b;--you:#0969da;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--ink:#f0ede6;--soft:#9aa4b0;--line:#303842;--red:#f0526d;--gold:#f3b562;--coin:#f3b562;--you:#6cb6ff;--on:#0d1117}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 ui-sans-serif,-apple-system,"Segoe UI",Ubuntu,Helvetica,Arial,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+header{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+h1,h2{font-family:ui-serif,Georgia,"Times New Roman",serif;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5.4vw,52px)}h2{font-size:28px}
+.lead{max-width:58ch;margin:14px 0 26px;color:var(--soft)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--you);outline-offset:2px;border-radius:8px}
+#lang{color:var(--soft);text-decoration:underline;text-underline-offset:3px;padding:8px}
+.table{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:start}
+.row{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.add{flex:1;min-width:0;display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;text-align:left;padding:9px 4px}
+.add:hover svg{color:var(--red)}
+.add svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.name{font-weight:600;display:block;line-height:1.25}.facts{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.coins{display:flex}.coin{width:19px;height:19px;border-radius:50%;background:var(--coin);border:2px solid var(--bg);margin-left:-8px;animation:drop .28s ease-out}
+@keyframes drop{from{transform:translateY(-22px);opacity:0}}
+.less{width:44px;height:44px;font-size:24px;color:var(--soft)}.less[disabled]{visibility:hidden}
+.purse{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600}
+.purse .coin{margin-left:-5px;width:24px;height:24px}
+#chart{width:100%;height:auto;display:block}
+#chart text{font-size:14px;fill:var(--soft)}
+.score{display:flex;align-items:baseline;gap:12px;margin-top:8px;min-height:64px}
+#percent{white-space:nowrap;font:600 50px/1 ui-serif,Georgia,serif;font-variant-numeric:tabular-nums}
+.go{background:var(--red);color:var(--on);font-weight:600;border-radius:10px;padding:13px 20px;text-decoration:none;display:inline-block}
+.go[disabled]{background:none;color:var(--soft);box-shadow:inset 0 0 0 1.5px var(--line);cursor:default}
+.board{position:sticky;top:12px}
+#years{margin-top:48px;border-top:1px solid var(--line);padding-top:30px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:22px 0}
+.pair>div{display:flex;flex-direction:column;justify-content:space-between}.pair svg{width:100%;height:auto;display:block}.pair p{margin:0 0 8px}
+.year{animation:drop .3s ease-out both}
+.actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.plain{text-decoration:underline;text-underline-offset:3px;padding:10px}
+footer{margin-top:52px;color:var(--soft);font-size:14px;max-width:70ch}a{color:inherit}
+@media(max-width:800px){.table{grid-template-columns:1fr;gap:14px}.board{order:-1;position:sticky;top:0;background:var(--bg);z-index:2;padding-bottom:6px;border-bottom:1px solid var(--line)}
+#chart{max-height:31vh}.score{min-height:44px;margin-top:0}#percent{font-size:34px}#run{padding:9px 14px}.pair{grid-template-columns:1fr;gap:22px}main{padding-top:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><h1 data-t="title"></h1><button id="lang" type="button"></button></header>
+<p class="lead" data-t="lead"></p>
+<div class="table">
+  <section>
+    <div class="purse" aria-live="polite"><span id="purse" class="coins"></span><span id="left"></span></div>
+    <div id="rows"></div>
+  </section>
+  <section class="board">
+    <svg id="chart" viewBox="0 0 540 350" role="img"></svg>
+    <div class="score" aria-live="polite"><span id="percent"></span><span id="verdict"></span></div>
+    <button id="run" class="go" type="button" disabled></button>
+  </section>
+</div>
+<section id="years" hidden tabindex="-1">
+  <h2 data-t="years"></h2>
+  <p class="lead" data-t="yearsLead" style="margin-bottom:0"></p>
+  <div class="pair"><div><p id="mineText"></p><svg id="mine" viewBox="0 0 480 190"></svg></div><div><p id="bestText"></p><svg id="best" viewBox="0 0 480 190"></svg></div></div>
+  <p class="lead" id="lesson"></p>
+  <div class="actions"><a id="submit" class="go"></a><button id="peek" class="plain" type="button"></button><button id="again" class="plain" type="button"></button></div>
+</section>
+<footer><p data-t="foot"></p></footer>
+</main>
+<script>
+const ICONS=[
+'<path d="M5 5h22v22H5zM16 5l11 11-11 11L5 16z"/><circle cx="16" cy="16" r="3"/>',
+'<path d="M9 11C5 10 4 6 7 4M23 11c4-1 5-5 2-7M9 11h14l-2 11-5 5-5-5zM14 27v3M18 27v3"/><path d="M13 16v1M19 16v1"/>',
+'<path d="M8 26c-5-8 0-20 9-21 8 0 10 9 4 11-5 1-6-6-1-6M8 26c3 2 6 0 5-3M12 9l3 4M8 15l5 2"/>',
+'<path d="M6 14h17c4 0 6 3 6 5s-2 5-6 5H9c-4 0-6-2-6-5s1-5 3-5zM13 14V9h5v5M15 9V5h5"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/>',
+'<path d="M3 17C4 9 10 5 16 5s12 4 13 12c-3-3-6-3-8 0-2-3-8-3-10 0-2-3-5-3-8 0zM16 5V3M16 16v9c0 4 5 4 5 1"/>',
+'<path d="M9 19c-7 0-7-9 0-9 1-7 13-7 14 0 7 0 7 9 0 9zM11 23l-2 5M17 23l-2 5M23 23l-2 5"/>',
+'<path d="M16 9c9-3 13 5 10 12-3 8-17 8-20 0C3 14 7 6 16 9zM12 4l4 5 4-5"/><circle cx="13" cy="17" r="1.4"/><circle cx="19" cy="17" r="1.4"/><circle cx="16" cy="22" r="1.4"/>',
+'<path d="M7 28V14C7 2 25 2 25 14v14l-4-3-3 3-2-3-3 3-2-3z"/><path d="M13 13v2M19 13v2"/>'];
+const TEXT={
+en:{other:'Español',title:'Ten coins, eight companies',lead:'You have €100 in ten coins. Tap a company to give it a coin. You want to earn a lot without your year depending on luck. A genetic algorithm has already played its ten coins: 100% ties with it, and it can be beaten.',
+left:n=>n?`${n} ${n==1?'coin':'coins'} left`:'All ten coins placed',facts:(m,s)=>`earns ${m} a year, give or take ${s}`,take:n=>`Take a coin back from ${n}`,add:n=>`Give a coin to ${n}`,
+risk:'more luck involved',ret:'earns more',algo:'the algorithm',you:'you',start:'Tap a company to start.',
+v:s=>s>100.0001?'You beat the algorithm.':s>99.9999?'A tie with the algorithm. One coin could decide it.':s>=99?'Almost level with the algorithm.':s>=90?'Good mix. A small change could do it.':s>=70?'Getting there. Try spreading it more.':'A lot of luck for what it earns.',
+run:'Live 100 possible years',wait:'Place all ten coins first',years:'One hundred possible years',yearsLead:'Each dot is a year that could happen to your €100. Red dots are years when you lose money.',
+mine:(n,e)=>`<strong>You</strong> lose money in ${n} of 100 years, and end an average one with €${e}.`,best:(n,e)=>`<strong>The algorithm</strong> loses in ${n}, and ends an average one with €${e}.`,
+lesson:n=>n>1?'Your companies rarely have a bad year all at once, so together they swing less than on their own. That is why mixing beats picking the best one.':'Everything rides on one company, so its bad years are your bad years. Try a second one and watch the dot move left.',
+submit:'Put my name on the chart',peek:"Show the algorithm's coins",again:'Start again',peeked:m=>`The algorithm plays ${m}`,
+foot:'The companies are made up, and every Monday there is a new market where winning is possible. To get on the ranking you need a GitHub account: the button writes the issue for you. The years assume results follow a bell curve, which real markets do not. This is a game, not advice. Made by <a href="https://github.com/Ismael-Sallami">Ismael Sallami</a>.'},
+es:{other:'English',title:'Diez monedas, ocho empresas',lead:'Tienes 100 € en diez monedas. Toca una empresa para darle una. Quieres ganar mucho sin que tu año dependa de la suerte. Un algoritmo genético ya ha puesto sus diez: con un 100 % empatas con él, y se le puede ganar.',
+left:n=>n?(n==1?'Te queda 1 moneda':`Te quedan ${n} monedas`):'Has puesto las diez',facts:(m,s)=>`gana un ${m} al año, con ${s} arriba o abajo`,take:n=>`Quitar una moneda a ${n}`,add:n=>`Dar una moneda a ${n}`,
+risk:'depende más de la suerte',ret:'gana más',algo:'el algoritmo',you:'tú',start:'Toca una empresa para empezar.',
+v:s=>s>100.0001?'Has ganado al algoritmo.':s>99.9999?'Empate con el algoritmo. Lo puede decidir una moneda.':s>=99?'Casi igual que el algoritmo.':s>=90?'Buena mezcla. Con un cambio pequeño lo tienes.':s>=70?'Vas bien. Prueba a repartir más.':'Mucha suerte para lo que gana.',
+run:'Vivir 100 años posibles',wait:'Pon antes las diez monedas',years:'Cien años posibles',yearsLead:'Cada punto es un año que les podría tocar a tus 100 €. En los rojos pierdes dinero.',
+mine:(n,e)=>`<strong>Tú</strong> pierdes dinero en ${n} de 100 años, y acabas un año medio con ${e} €.`,best:(n,e)=>`<strong>El algoritmo</strong> pierde en ${n}, y acaba un año medio con ${e} €.`,
+lesson:n=>n>1?'Tus empresas casi nunca tienen un mal año a la vez, así que juntas se mueven menos que por separado. Por eso mezclar gana a elegir la mejor.':'Todo depende de una empresa, así que sus años malos son los tuyos. Prueba con una segunda y mira cómo el punto va a la izquierda.',
+submit:'Poner mi nombre en la gráfica',peek:'Ver las monedas del algoritmo',again:'Empezar de nuevo',peeked:m=>`El algoritmo juega ${m}`,
+foot:'Las empresas son inventadas y cada lunes hay un mercado nuevo en el que se puede ganar. Para salir en la clasificación necesitas cuenta de GitHub: el botón te escribe el issue. Los años suponen que los resultados siguen una campana, y los mercados reales no lo hacen. Es un juego, no un consejo. Hecho por <a href="https://github.com/Ismael-Sallami">Ismael Sallami</a>.'}};
+const $=id=>document.getElementById(id),COINS=10,L='ABCDEFGH';
+let lang=(navigator.language||'').startsWith('es')?'es':'en',t=TEXT[lang],M,coins=Array(8).fill(0),trail=[],lived=false,peeking=false;
+const used=()=>coins.reduce((a,b)=>a+b,0);
+const at=w=>{const s=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/s);let v=0,r=0;w.forEach((a,i)=>{r+=a*M.mu[i];w.forEach((b,j)=>v+=a*b*M.cov[i][j])});return[Math.sqrt(v),r]};
+const pct=x=>(100*x).toLocaleString(lang,{maximumFractionDigits:0})+(lang=='es'?' %':'%');
+const score=p=>100*(p[1]/p[0])/M.target;
+// Quantiles of the bell curve: one hundred equally likely years
+const erf=x=>{const k=1/(1+.3275911*Math.abs(x)),y=1-((((1.061405429*k-1.453152027)*k+1.421413741)*k-.284496736)*k+.254829592)*k*Math.exp(-x*x);return x<0?-y:y};
+const quantile=p=>{let a=-6,b=6;for(let i=0;i<50;i++){const m=(a+b)/2;(1+erf(m/Math.SQRT2))/2<p?a=m:b=m}return a};
+const Z=Array.from({length:100},(_,i)=>quantile((i+.5)/100));
+let X,Y;
+function chart(){
+  const maxX=Math.max(...M.own.map(p=>p[0]))*1.08,maxY=Math.max(...M.own.map(p=>p[1]))*1.16;
+  X=v=>24+v/maxX*500;Y=v=>318-v/maxY*300;
+  const now=used()?at(coins):null,dots=M.front.map(p=>`<circle cx="${X(p[0])}" cy="${Y(-p[1])}" r="4" fill="var(--red)"/>`).join('');
+  const own=M.own.map((p,i)=>`<g transform="translate(${X(p[0])-10} ${Y(p[1])-10}) scale(.62)" fill="none" stroke="var(--soft)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="${coins[i]?1:.55}">${ICONS[i]}</g>`).join('');
+  const b=at(M.best),goal=`<circle cx="${X(b[0])}" cy="${Y(b[1])}" r="8" fill="none" stroke="var(--red)" stroke-width="2.5"/><text x="${X(b[0])+(X(b[0])<150?13:-14)}" y="${Y(b[1])+(X(b[0])<150?22:-10)}" text-anchor="${X(b[0])<150?'start':'end'}" style="fill:var(--red)">${t.algo}</text>`;
+  const path=trail.map(p=>`${X(p[0])},${Y(p[1])}`).join(' ');
+  $('chart').innerHTML=`<title>${t.title}</title><path d="M24 8V318H532" fill="none" stroke="var(--line)" stroke-width="1.5"/><text x="532" y="338" text-anchor="end">${t.risk} →</text><text x="32" y="18">↑ ${t.ret}</text>${own}<g opacity=".5">${dots}</g>${goal}`+
+  (now?`<polyline points="${path}" fill="none" stroke="var(--you)" stroke-width="2" stroke-dasharray="3 5"/><circle cx="${X(now[0])}" cy="${Y(now[1])}" r="10" fill="var(--you)" stroke="var(--bg)" stroke-width="3"/><text x="${X(now[0])+15}" y="${Y(now[1])-9}" style="fill:var(--you);font-weight:600;font-size:16px">${t.you}</text>`:'');
+}
+function draw(){
+  const n=used(),s=n?score(at(coins)):0;
+  $('purse').innerHTML='<i class="coin" style="animation:none"></i>'.repeat(COINS-n);$('left').textContent=t.left(COINS-n);
+  [...$('rows').children].forEach((row,i)=>{const box=row.querySelector('.coins');while(box.children.length>coins[i])box.lastChild.remove();while(box.children.length<coins[i])box.insertAdjacentHTML('beforeend','<i class="coin"></i>');row.querySelector('.less').disabled=!coins[i]});
+  $('percent').textContent=n?s.toLocaleString(lang,{maximumFractionDigits:1})+(lang=='es'?' %':'%'):'';$('verdict').textContent=n?t.v(s):t.start;
+  $('run').disabled=n<COINS;$('run').textContent=n<COINS?t.wait:t.run;chart();
+  if(lived&&n<COINS){lived=false;$('years').hidden=true}
+}
+function change(i,d){if(d>0?used()>=COINS:!coins[i])return;coins[i]+=d;peeking=false;if(used())trail.push(at(coins));else trail=[];trail=trail.slice(-14);draw();if(lived)years(false)}
+function rows(){
+  $('rows').innerHTML=M.names.map((n,i)=>`<div class="row"><button class="add" type="button" aria-label="${t.add(n)}. ${t.facts(pct(M.mu[i]),pct(M.own[i][0]))}"><svg viewBox="0 0 32 32" aria-hidden="true">${ICONS[i]}</svg><span><span class="name">${n}</span><span class="facts">${t.facts(pct(M.mu[i]),pct(M.own[i][0]))}</span></span><span class="coins"></span></button><button class="less" type="button" aria-label="${t.take(n)}">−</button></div>`).join('');
+  [...$('rows').children].forEach((r,i)=>{r.querySelector('.add').onclick=()=>change(i,1);r.querySelector('.less').onclick=()=>change(i,-1)});
+}
+function plot(id,p,animate){
+  const piles={},step=.05,lo=-.4,w=480/22;let out='',lost=0;
+  const order=Z.map((_,i)=>i).sort((a,b)=>(a*37%100)-(b*37%100));
+  order.forEach((k,o)=>{const r=p[1]+p[0]*Z[k],bin=Math.max(0,Math.min(21,Math.floor((r-lo)/step+1e-9)));const h=piles[bin]=(piles[bin]||0)+1;if(r<0)lost++;
+    out+=`<circle class="${animate?'year':''}" style="animation-delay:${o*14}ms" cx="${(bin+.5)*w}" cy="${156-(h-1)*8.4}" r="4" fill="var(${r<0?'--red':'--gold'})"/>`});
+  $(id).innerHTML=`<path d="M0 163H480M${8*w} 163v7" stroke="var(--line)" stroke-width="1.5"/><text x="${8*w}" y="186" text-anchor="middle" font-size="14" fill="var(--soft)">${lang=='es'?'100 €':'€100'}</text>${out}`;return lost}
+function years(animate){
+  const p=at(coins),b=at(M.best),m=plot('mine',p,animate),c=plot('best',b,animate),e=v=>(100*(1+v)).toFixed(0);
+  $('mineText').innerHTML=t.mine(m,e(p[1]));$('bestText').innerHTML=t.best(c,e(b[1]));$('lesson').textContent=t.lesson(coins.filter(Boolean).length);
+  const move='play '+coins.map((n,i)=>n?L[i]+n*10:'').filter(Boolean).join(' ');
+  $('submit').textContent=t.submit;$('submit').href='https://github.com/Ismael-Sallami/Ismael-Sallami/issues/new?title='+encodeURIComponent(move)+'&body='+encodeURIComponent('Press Create and your dot goes on the chart.');
+  $('peek').textContent=peeking?t.peeked(M.names.map((n,i)=>[Math.round(100*M.best[i]),n]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(x=>`${x[1]} ${lang=='es'?x[0]+' €':'€'+x[0]}`).join(', ')):t.peek;$('again').textContent=t.again}
+function say(){t=TEXT[lang];document.documentElement.lang=lang;document.title=t.title;document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=t[e.dataset.t]);$('lang').textContent=t.other;rows();draw();if(lived)years(false)}
+$('lang').onclick=()=>{lang=lang=='es'?'en':'es';say()};
+$('run').onclick=()=>{lived=true;$('years').hidden=false;years(true);$('years').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('years').focus({preventScroll:true})};
+$('peek').onclick=()=>{peeking=true;years(false)};
+$('again').onclick=()=>{coins.fill(0);trail=[];lived=peeking=false;$('years').hidden=true;draw();scrollTo({top:0})};
+fetch('market.json').then(r=>r.json()).then(d=>{M=d;M.own=M.mu.map((m,i)=>[Math.sqrt(M.cov[i][i]),m]);const b=at(M.best);M.target=b[1]/b[0];say()}).catch(()=>{$('verdict').textContent='The market did not load. Reload the page to try again.'});
+</script>
+</body>
+</html>
