@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 156" role="img" aria-label="A subsidy goes from OpenSPP to Payment Hub EE, then Mojaloop, then a bank account in Apache Fineract">
+<style>
+text{font-family:ui-sans-serif,-apple-system,"Segoe UI",Ubuntu,Helvetica,Arial,sans-serif;fill:#f0ede6}
+.o{font-size:18px;font-weight:600}.s{font-size:15px;fill:#9aa4b0}
+.x{animation:x 10s linear infinite}@keyframes x{0%,9%{stroke:#f3b562}14%,100%{stroke:#39424e}}
+.m{transform:translateX(626px);animation:m 10s ease-in-out infinite}
+@keyframes m{0%,8%{transform:translateX(0px)}20%,28%{transform:translateX(209px)}40%,48%{transform:translateX(417px)}60%,92%{transform:translateX(626px)}93%{opacity:1}96%{opacity:0;transform:translateX(626px)}97%{opacity:0;transform:none}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.x,.m{animation:none}}
+</style>
+<path d="M110 40H736" stroke="#39424e" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>
+<path d="M110 40V62" stroke="#39424e" stroke-width="2"/><circle cx="110" cy="40" r="4" fill="#39424e"/><path d="M319 40V62" stroke="#39424e" stroke-width="2"/><circle cx="319" cy="40" r="4" fill="#39424e"/><path d="M527 40V62" stroke="#39424e" stroke-width="2"/><circle cx="527" cy="40" r="4" fill="#39424e"/><path d="M736 40V62" stroke="#39424e" stroke-width="2"/><circle cx="736" cy="40" r="4" fill="#39424e"/>
+<rect class="x" x="28" y="62" width="164" height="70" rx="12" fill="#151b23" stroke="#39424e" stroke-width="2" style="animation-delay:0s"/><text class="o" x="110" y="93" text-anchor="middle">OpenSPP</text><text class="s" x="110" y="116" text-anchor="middle">who gets paid</text><rect class="x" x="237" y="62" width="164" height="70" rx="12" fill="#151b23" stroke="#39424e" stroke-width="2" style="animation-delay:2s"/><text class="o" x="319" y="93" text-anchor="middle">Payment Hub EE</text><text class="s" x="319" y="116" text-anchor="middle">orchestration</text><rect class="x" x="445" y="62" width="164" height="70" rx="12" fill="#151b23" stroke="#39424e" stroke-width="2" style="animation-delay:4s"/><text class="o" x="527" y="93" text-anchor="middle">Mojaloop</text><text class="s" x="527" y="116" text-anchor="middle">transfer</text><rect class="x" x="654" y="62" width="164" height="70" rx="12" fill="#151b23" stroke="#39424e" stroke-width="2" style="animation-delay:6s"/><text class="o" x="736" y="93" text-anchor="middle">Apache Fineract</text><text class="s" x="736" y="116" text-anchor="middle">bank account</text>
+<g class="m"><circle cx="110" cy="40" r="16" fill="#f3b562" stroke="#151b23" stroke-width="3"/><text x="110" y="46" text-anchor="middle" style="font-size:17px;font-weight:700;fill:#151b23">€</text></g>
+</svg>

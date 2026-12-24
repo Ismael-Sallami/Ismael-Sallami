@@ -136,6 +136,36 @@ text{{font-family:ui-sans-serif,-apple-system,"Segoe UI",Ubuntu,Helvetica,Arial,
 '''
 
 
+def payment(c):
+    """A subsidy crossing the four systems of the Google Summer of Code project."""
+    stops = [("OpenSPP", "who gets paid"), ("Payment Hub EE", "orchestration"),
+             ("Mojaloop", "transfer"), ("Apache Fineract", "bank account")]
+    xs = [110, 319, 527, 736]
+    boxes = "".join(
+        f'<rect class="x" x="{x - 82}" y="62" width="164" height="70" rx="12" fill="{c["bg"]}" stroke="{c["edge"]}" '
+        f'stroke-width="2" style="animation-delay:{i * 2}s"/>'
+        f'<text class="o" x="{x}" y="93" text-anchor="middle">{name}</text>'
+        f'<text class="s" x="{x}" y="116" text-anchor="middle">{role}</text>'
+        for i, (x, (name, role)) in enumerate(zip(xs, stops)))
+    moves = "".join(f"{a}%{{transform:translateX({x - xs[0]}px)}}" for a, x in
+                    (("0%,8", xs[0]), ("20%,28", xs[1]), ("40%,48", xs[2]), ("60%,92", xs[3])))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 156" role="img" aria-label="A subsidy goes from OpenSPP to Payment Hub EE, then Mojaloop, then a bank account in Apache Fineract">
+<style>
+text{{font-family:ui-sans-serif,-apple-system,"Segoe UI",Ubuntu,Helvetica,Arial,sans-serif;fill:{c["ink"]}}}
+.o{{font-size:18px;font-weight:600}}.s{{font-size:15px;fill:{c["soft"]}}}
+.x{{animation:x 10s linear infinite}}@keyframes x{{0%,9%{{stroke:{c["gold"]}}}14%,100%{{stroke:{c["edge"]}}}}}
+.m{{transform:translateX({xs[3] - xs[0]}px);animation:m 10s ease-in-out infinite}}
+@keyframes m{{{moves}93%{{opacity:1}}96%{{opacity:0;transform:translateX({xs[3] - xs[0]}px)}}97%{{opacity:0;transform:none}}100%{{opacity:1;transform:none}}}}
+@media (prefers-reduced-motion:reduce){{.x,.m{{animation:none}}}}
+</style>
+<path d="M110 40H736" stroke="{c["edge"]}" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>
+{"".join(f'<path d="M{x} 40V62" stroke="{c["edge"]}" stroke-width="2"/><circle cx="{x}" cy="40" r="4" fill="{c["edge"]}"/>' for x in xs)}
+{boxes}
+<g class="m"><circle cx="110" cy="40" r="16" fill="{c["gold"]}" stroke="{c["bg"]}" stroke-width="3"/><text x="110" y="46" text-anchor="middle" style="font-size:17px;font-weight:700;fill:{c["bg"]}">€</text></g>
+</svg>
+'''
+
+
 def main():
     folder = Path(__file__).with_name("cards")
     folder.mkdir(exist_ok=True)
@@ -159,7 +189,8 @@ text{{font-family:ui-sans-serif,-apple-system,"Segoe UI",Ubuntu,Helvetica,Arial,
 ''')
     for theme, c in THEMES.items():
         (folder / f"play-{theme}.svg").write_text(banner(c))
-    print(f"{len(CARDS) + 1} cards")
+        (folder / f"payment-{theme}.svg").write_text(payment(c))
+    print(f"{len(CARDS) + 2} cards")
 
 
 if __name__ == "__main__":
