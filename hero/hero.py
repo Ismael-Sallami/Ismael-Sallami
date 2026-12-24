@@ -183,9 +183,10 @@ text{{font-family:ui-sans-serif,-apple-system,"Segoe UI",Ubuntu,Helvetica,Arial,
 .p{{fill:{c["seed"]};fill-opacity:.85;animation:{SECONDS}s ease-in-out both}}
 .g{{animation:{SECONDS}s linear both}}
 .f{{fill:none;stroke:{c["front"]};stroke-width:16;stroke-opacity:.38;stroke-linejoin:round;stroke-linecap:round;animation:f {SECONDS}s linear both}}
+.w{{animation:f {SECONDS}s linear both}}
 @keyframes f{{0%,88%{{opacity:0}}100%{{opacity:1}}}}
 {"".join(css)}
-@media (prefers-reduced-motion:reduce){{.p,.g,.f{{animation:none!important}}}}
+@media (prefers-reduced-motion:reduce){{.p,.g,.f,.w{{animation:none!important}}}}
 </style>
 <text class="n" x="36" y="146">Ismael</text>
 <text class="n" x="36" y="206">Sallami Moreno</text>
@@ -198,7 +199,7 @@ text{{font-family:ui-sans-serif,-apple-system,"Segoe UI",Ubuntu,Helvetica,Arial,
 {"".join(counter)}
 <polyline class="f" points="{frontier}"/>
 {"".join(dots)}
-{"".join(players)}
+<g class="w">{"".join(players)}</g>
 </svg>
 '''
 
