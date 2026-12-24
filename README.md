@@ -14,7 +14,9 @@ I'm in the final year of a double degree in **Computer Science** and **Business 
 Give ten coins to eight companies that don't exist and try to earn a lot without depending on luck. **[Play in your browser](https://ismael-sallami.github.io/Ismael-Sallami/)**, no account needed. The red dots in the header are a genetic algorithm solving the same puzzle, and the best players go up there with it. The market changes every Monday.
 
 <!-- ranking -->
-Nobody has played this week yet. First place is free.
+| | Player | Portfolio | Score |
+|--:|:--|:--|--:|
+| 1 | [Ismael-Sallami](https://github.com/Ismael-Sallami) | `A40 B20 D10 E10 F20` | 93.5% |
 <!-- /ranking -->
 
 ## Right now
