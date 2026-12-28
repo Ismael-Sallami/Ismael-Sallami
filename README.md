@@ -50,9 +50,9 @@ Some problems don't let you negotiate. For those, there is [a formal proof that 
 You have €100 in ten coins and eight companies that don't exist. Earn as much as you can without depending on luck. **[Play in your browser](https://ismael-sallami.github.io/Ismael-Sallami/)**, no account needed. The dots at the top of this page are a genetic algorithm solving the same puzzle, and the best players go up there with it. New market every Monday.
 
 <!-- ranking -->
-| | Player | Portfolio | Score |
-|--:|:--|:--|--:|
-| 1 | [Ismael-Sallami](https://github.com/Ismael-Sallami) | `A40 B20 D10 E10 F20` | 93.5% |
+Nobody has played this week yet. First place is free.
+
+Last champion: [Ismael-Sallami](https://github.com/Ismael-Sallami), 93.5%.
 <!-- /ranking -->
 
 <sub>Based in Granada. If you are weighing two things against each other, [write to me](mailto:ismengineer23@gmail.com).</sub>
